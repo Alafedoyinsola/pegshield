@@ -204,7 +204,7 @@ This is a hackathon build on testnet. **It is not audited and must not hold real
 - **Keepers are needed for liveness, not for safety.** If nobody calls `observe`, no trigger happens; a stalled keeper delays payouts but can't misdirect them. Anyone can run `npm run keeper`.
 - **Scope.** Two markets (USDC, USDT) are deployed on testnet; both read the real Reflector testnet price for their coin. USDe and PYUSD have only one mainnet oracle each (RedStone), so they'd need a second source before they meet a 2-of-n rule. No claim deadline: settled policies free capital, and unsettled expired ones are closed by the keeper.
 - **Testnet resets.** If Stellar testnet is reset, run `npm run deploy:app -- --force` and `npm run demo` to redeploy. The app reads whatever `deployments/app.json` says.
-- **Checks done.** 33 unit tests, including a randomized solvency test and an end-to-end test that runs the real guard against three feeds. Release builds use `overflow-checks = true`, every state-changing entry point uses `require_auth`, and storage TTLs are extended on write.
+- **Checks done.** 33 unit tests, including a randomized solvency test and an end-to-end test that runs the real guard against three feeds. Release builds use `overflow-checks = true`, every call that spends or withdraws a user's funds uses `require_auth` (`observe` and `settle` are open to anyone by design: they can only advance the state machine or pay policy owners), and storage TTLs are extended on write.
 
 ## Related work
 

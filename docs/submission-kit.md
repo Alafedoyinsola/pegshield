@@ -75,39 +75,94 @@ Tips:
 
 ---
 
-## 3. DoraHacks fields (drafts; paste them yourself)
+## 3. DoraHacks submission text (paste it yourself)
 
-**Name:** PegShield
+Each block below is one field of the BUIDL form. Everything in it is checkable in the repo or on testnet. If you run the real-wallet test (section 1) and it passes, delete the last item under "Honest limits".
 
-**One-liner:** Stablecoin depeg cover on Stellar: pay a small premium, and if two independent oracles see the coin below $0.97 for a whole watch window, every active policy pays out automatically.
+**BUIDL name**
 
-**Description:**
+```
+PegShield
+```
 
-> Stablecoins are one of Stellar's main uses, and their holders have no on-chain way to hedge a depeg. PegShield is a cover market for exactly that risk.
->
-> - **Buyers** pay a premium priced by pool utilization (a kinked rate curve) for cover on an amount and a duration.
-> - **Liquidity providers** deposit collateral into per-coin pools and earn those premiums. Withdrawals have a cooldown and are blocked while a possible depeg is being watched, so nobody can exit the moment trouble starts.
-> - **A price guard** reads several SEP-40 oracles (Reflector, RedStone-compatible). It only says "depegged" when at least two fresh sources agree. Stale or broken sources are skipped, never trusted.
-> - **Triggering takes time:** the depeg must last a whole watch window with enough observations. The settlement price is the window's average, so a single bad print can't set it.
-> - **Settlement is permissionless.** Anyone can settle, and money only ever goes to the policy owner. Policies that hadn't started are refunded.
->
-> The pool is solvent by construction: every policy locks its maximum payout. A randomized test checks the solvency invariants after every step.
+**Tagline / one-liner**
 
-**What's live (testnet):**
-- USDC and USDT pools, with the guard reading the real Reflector testnet oracle plus two scripted feeds.
-- A faucet for test collateral.
-- A full reference run (`npm run demo`) with every transaction linked.
+```
+Stablecoin depeg cover on Stellar: pay a small premium, and if two independent oracles see the coin below $0.97 for a whole watch window, every active policy pays out automatically. No claim form, no committee.
+```
 
-The README lists the contract IDs and transaction hashes.
+**Tags**
 
-**Stellar tech:**
-- Soroban (Rust, soroban-sdk 30): contract events, typed errors, constructors, TTL management, in-place upgrades.
-- SEP-40 oracles; SEP-41 tokens via Stellar Asset Contracts.
-- Stellar Wallets Kit; the JS SDK with on-chain contract specs.
+```
+DeFi, Stablecoins, Soroban, Rust, Oracles, Insurance
+```
 
-**Links:** live app, repo, the reference demo log, and the demo video. The video is in the repo at `docs/pegshield-demo.mp4`; on GitHub it opens at https://github.com/Alafedoyinsola/pegshield/blob/main/docs/pegshield-demo.mp4. If you upload it to YouTube or Loom, use that link instead.
+**Links**
 
-**Honest limits:**
-- Testnet only and not audited.
-- Two of the three sources per market are scripted, so a depeg can be shown on demand.
-- The keeper is a script or a button, not a hosted service.
+```
+GitHub:     https://github.com/Alafedoyinsola/pegshield
+Live app:   https://alafedoyinsola.github.io/pegshield/
+Demo video: https://github.com/Alafedoyinsola/pegshield/blob/main/docs/pegshield-demo.mp4
+```
+
+**Description** (Markdown)
+
+```markdown
+## The problem
+In 2026 Stellar gained new dollars (USDT0, USDe, MGUSD, YLDS) alongside USDC, EURC and PYUSD. On mainnet the RedStone oracle already prices USDC, PYUSD, USDT0 and USDe as Stellar tokens. Everyone holding them carries depeg risk: treasuries, payments apps, Blend lenders, remittance users. Today there is no on-chain way to hedge that risk on Stellar.
+
+## What PegShield does
+PegShield is a cover market for stablecoin depegs, built from scratch on Soroban during the hackathon.
+
+- **Buyers** cover an amount for a duration. The premium follows pool utilization on a kinked curve: 2% a year when the pool is empty, 15% at 80% use, up to 50%.
+- **Liquidity providers** deposit into a pool per coin and earn the premiums. A withdrawal is a request, a cooldown, then a short window to use it. Withdrawals are frozen while a possible depeg is being watched, so no one can leave the moment trouble starts.
+- **A price guard** reads several SEP-40 oracles and only reports a depeg when at least 2 fresh sources are below $0.97. A stale, missing or failing source is skipped, never trusted.
+- **Triggering takes time.** The depeg must last a whole watch window with a minimum number of observations. Payouts use the window's average price, so one bad print can't set them.
+- **Settlement is permissionless.** Anyone can settle; money only ever goes to the policy owner. Policies that hadn't started yet get their premium back.
+- **Solvent by construction.** Every policy locks its maximum payout (capped at 30% of the amount covered), and a randomized test checks the solvency invariants after every step.
+
+## Who it's for
+- Stablecoin holders who want a fixed-cost hedge.
+- LPs who want yield for a risk they can price.
+- Protocols (lending markets, wallets) that could bundle cover through the same contract calls.
+
+## What's live on testnet
+- **USDC and USDT pools.** Each one's guard reads the real Reflector testnet price for its coin, plus two scripted feeds so a depeg can be replayed on demand.
+- **The web app.** It shows live mainnet USDC prices from Reflector and RedStone, a demo wallet (no install), a test-USDC faucet, buy and underwrite flows, and an oracle inspector with each pool's on-chain event timeline.
+- **A reference run.** `npm run demo` deploys fresh contracts and plays out a full depeg:
+  - a rogue feed alone is ignored;
+  - two feeds crash and the pool triggers;
+  - one policy is paid 1,177.50 and a late one is refunded 3.08;
+  - the LP withdraws the rest to the cent.
+  Every step links to its testnet transaction. Contract IDs and hashes are in the README.
+
+## Try it in two minutes
+- **Live app:** click *Try with a demo wallet*, then *Get test USDC*, then buy cover or open the Oracle inspector.
+- **From the repo:** `npm install && npm run demo`. It needs only Node 22.12+: no Rust, no wallet, no environment variables.
+
+## Stellar tech
+- Soroban (Rust, soroban-sdk 30): constructors, typed errors, contract events, TTL management, in-place upgrades. The live USDC pool was upgraded with its state kept.
+- SEP-40 price oracles (Reflector on testnet; Reflector and RedStone read live on mainnet).
+- SEP-41 tokens via Stellar Asset Contracts.
+- Stellar Wallets Kit (Varial, formerly Freighter; xBull; Lobstr…) and the JS SDK with on-chain contract specs.
+- GitHub Actions deploy the app to GitHub Pages.
+
+## Code quality
+- 4 contracts and 33 unit tests: a randomized solvency test, plus an end-to-end test of the real guard against three feeds.
+- Overflow checks are on in release builds. Every call that spends or withdraws a user's funds needs that user's signature. `observe` and `settle` are open to anyone by design, because they can only move the state machine forward or pay policy owners.
+- AGENTS.md lists the invariants and the verification commands. The day-by-day build notes are in `docs/`.
+
+## Honest limits
+- Testnet only, and not audited.
+- Two of the three sources per market are scripted, to replay a depeg. They are labeled in the app and in their contract metadata.
+- The keeper is a script (or a button in the app), not a hosted service. Keepers are needed for liveness, not for safety.
+- A pool triggers once and then only pays out and lets LPs exit; a new pool covers the next period.
+- The admin can upgrade code and hand over the role, but has no function that moves funds or changes the config. A mainnet version would put upgrades behind a timelock.
+- Signing with a browser wallet extension was not tested end to end; the demo-wallet path was.
+
+## What's next
+- Mainnet pools reading Reflector and RedStone together.
+- A hosted keeper.
+- Rolling pool periods.
+- Cover for USDT0 and USDe once each has two independent oracles.
+```
