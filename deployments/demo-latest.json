@@ -1,0 +1,111 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "createdAt": "2026-12-20T19:20:11.875Z",
+  "accounts": {
+    "admin": "GAJG5SQM5UXHIGO6KKEAUZFGZVSQCVMWYU424COR57ZB3GWUY3GAFY37",
+    "lp": "GA6RZ2BTT5OQJY2TNKVD2S3YRISWHMY3ZA52VALNBJZ5S7RFSXA7VP46",
+    "buyer": "GDOH77YNFRSNTYGJP6JZ4CDQFXLAFATPTYZB7WFPY6E7PHXHQG7CLLZA",
+    "keeper": "GA2AXYXYZIZVYMMVXQXK2BN52DR7IFH45NGAD6MOZBEAGUKXPIGWGNG2"
+  },
+  "wasmHashes": {
+    "scenarioFeed": "9ab70cd7544cb8ea8de5a3f49958d6ded9a54c863066bd699bf66a8487b1a59c",
+    "pegOracle": "77814b34d2a8d82b2338655a14999224894102c3425f20241569102391f116ae",
+    "coverPool": "d243d18ccc0c6ab0d35669838de19fe67d4d76b1e6be2cf7e2d10ac179ef5f62"
+  },
+  "contracts": {
+    "tusdc": "CCXGFEA3XWDT3M6HSIDPDUQQ2JDLI2PMTNOFJFY4CVIGDB7JONZ4U4ST",
+    "feedA": "CCOTQG7ITLSVNEEZZ6ZMBGFTJDOODZLZXKJXO5FCMUL5K34OQFWVI4U2",
+    "feedB": "CB7GF6KQ3MM77W2SA7Q77XZQVFNLCC55KFD3DXDXEBWJ456LXA46VCDB",
+    "reflector": "CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63",
+    "guard": "CAPJZIRC6ZTWZLB3EJEPJ4KERCUTIS325KAL7EXSWNJV2OLW5T2HRSDE",
+    "pool": "CAJYJD3HQJU726NT5E2MQHE2ZSTSAXDDZXOJO3UYZ426WRXQWXPDVVQO"
+  },
+  "config": {
+    "strike": "970000",
+    "min_agree": 2,
+    "observe_interval": "30",
+    "trigger_window": "120",
+    "min_observations": 3,
+    "activation_delay": "60",
+    "min_duration": "300",
+    "max_duration": "7776000",
+    "min_cover": "10000000",
+    "max_loss_bps": 3000,
+    "base_apr_bps": 200,
+    "kink_util_bps": 8000,
+    "kink_apr_bps": 1500,
+    "max_apr_bps": 5000,
+    "lp_cooldown": "60"
+  },
+  "proof": [
+    [
+      "minted 100,000 TUSDC to the LP",
+      "https://stellar.expert/explorer/testnet/tx/be00b76fcc935a678e1ae5d2444f98b885211afb8379f16b8540c3bdc738174d"
+    ],
+    [
+      "minted 1,000 TUSDC to the buyer",
+      "https://stellar.expert/explorer/testnet/tx/9dfeccab5c21b2222945411eab72d4a9398b59f1724c31c5ed1561a1e9e53e9a"
+    ],
+    [
+      "LP deposited 100,000 TUSDC → 100,000 shares",
+      "https://stellar.expert/explorer/testnet/tx/8e235d7fff548bcd2843778b0e11c10f5faa1e7f56b26b288a06bb00cbfc27ab"
+    ],
+    [
+      "policy #1: 20,000 TUSDC covered, premium 11.39",
+      "https://stellar.expert/explorer/testnet/tx/c1c60ea123ba2c5e18beff8017c4ba6f6b197aa19e6d8b5e9804632993777329"
+    ],
+    [
+      "observe (all calm): Normal",
+      "https://stellar.expert/explorer/testnet/tx/8eefb87bcf1f0e16e2192f7703da7f19709cce77b2352416a539af4cc66d5a4c"
+    ],
+    [
+      "observe (one rogue feed): Normal",
+      "https://stellar.expert/explorer/testnet/tx/d3836b448cf5b93771d582585b97f55c790eb5276d3a4fd86f54b1329927675d"
+    ],
+    [
+      "policy #2: 5,000 TUSDC covered, starts in 60s",
+      "https://stellar.expert/explorer/testnet/tx/b8185dff5dec93b67e295cfddebe11e6b2812e31e8676ac96419e3ea3d4007d6"
+    ],
+    [
+      "observe #1 (A $0.958, B $0.962): Watch",
+      "https://stellar.expert/explorer/testnet/tx/afe1e9311dd3ab6c868e27542a3fc62b3d76a75bd4f581bb47e56491c4ee3ae9"
+    ],
+    [
+      "observe #2 (A $0.941, B $0.947): Watch",
+      "https://stellar.expert/explorer/testnet/tx/47b9b34f155b6392e2d6084ee394060d6c415ce54a373f96804174c8b45a2f82"
+    ],
+    [
+      "observe #3 (A $0.932, B $0.936): Watch",
+      "https://stellar.expert/explorer/testnet/tx/470354f8b98c9ae8191ecff8bcc2b5b4857c129e804f7a56cfe100f9769d274e"
+    ],
+    [
+      "observe #4 (A $0.925, B $0.928): Triggered",
+      "https://stellar.expert/explorer/testnet/tx/41a43d7c6145342e02eff724bb36d5957cb4597c6f247d7026efee1ceb457562"
+    ],
+    [
+      "settle_many(1, 2) by the keeper",
+      "https://stellar.expert/explorer/testnet/tx/58539ae5f1f32ea9e4804da829559fd183069accfee6603108333045316075a8"
+    ],
+    [
+      "LP requested withdrawal of all shares (value 98,833.89)",
+      "https://stellar.expert/explorer/testnet/tx/62c2b0bc61233738952dfcd7712aba70c6664053699202bb40bf48a107dcb4e3"
+    ],
+    [
+      "LP withdrew 98,833.89 TUSDC",
+      "https://stellar.expert/explorer/testnet/tx/7a6bdded671b7f368a18f5480c27926e291e4c443bb903eaac809d896e5d96ce"
+    ]
+  ],
+  "result": {
+    "policy1": {
+      "status": "Paid",
+      "paid": "11775000000"
+    },
+    "policy2": {
+      "status": "Refunded",
+      "paid": "30780822"
+    },
+    "settlePrice": "941125",
+    "lpWithdrew": "988338917809"
+  }
+}

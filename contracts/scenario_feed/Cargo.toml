@@ -1,0 +1,17 @@
+[package]
+name = "scenario-feed"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "SCRIPTED SEP-40 price feed for PegShield testnet demos. Not a real oracle."
+
+[lib]
+crate-type = ["lib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+pegshield-sep40 = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

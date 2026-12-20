@@ -1,0 +1,73 @@
+
+
+━━ 1. Setup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[19:18:51]   admin  GAJG5SQM5UXHIGO6KKEAUZFGZVSQCVMWYU424COR57ZB3GWUY3GAFY37
+[19:18:51]   lp     GA6RZ2BTT5OQJY2TNKVD2S3YRISWHMY3ZA52VALNBJZ5S7RFSXA7VP46
+[19:18:51]   buyer  GDOH77YNFRSNTYGJP6JZ4CDQFXLAFATPTYZB7WFPY6E7PHXHQG7CLLZA
+[19:18:51]   keeper GA2AXYXYZIZVYMMVXQXK2BN52DR7IFH45NGAD6MOZBEAGUKXPIGWGNG2
+[19:19:02]   ✓ wasm uploaded (or already on-chain)
+[19:19:17]   ✓ test collateral TUSDC  https://stellar.expert/explorer/testnet/contract/CCXGFEA3XWDT3M6HSIDPDUQQ2JDLI2PMTNOFJFY4CVIGDB7JONZ4U4ST
+[19:19:21]   ✓ minted 100,000 TUSDC to the LP  https://stellar.expert/explorer/testnet/tx/be00b76fcc935a678e1ae5d2444f98b885211afb8379f16b8540c3bdc738174d
+[19:19:26]   ✓ minted 1,000 TUSDC to the buyer  https://stellar.expert/explorer/testnet/tx/9dfeccab5c21b2222945411eab72d4a9398b59f1724c31c5ed1561a1e9e53e9a
+[19:19:32]   ✓ scripted feed A  https://stellar.expert/explorer/testnet/contract/CCOTQG7ITLSVNEEZZ6ZMBGFTJDOODZLZXKJXO5FCMUL5K34OQFWVI4U2
+[19:19:37]   ✓ scripted feed B  https://stellar.expert/explorer/testnet/contract/CB7GF6KQ3MM77W2SA7Q77XZQVFNLCC55KFD3DXDXEBWJ456LXA46VCDB
+[19:19:48]   ✓ scripted feeds set to $1.00
+[19:19:56]     source added: Reflector (real)
+[19:20:03]     source added: feed A
+[19:20:07]     source added: feed B
+[19:20:07]   ✓ price guard (2 of 3)  https://stellar.expert/explorer/testnet/contract/CAPJZIRC6ZTWZLB3EJEPJ4KERCUTIS325KAL7EXSWNJV2OLW5T2HRSDE
+[19:20:11]   ✓ cover pool  https://stellar.expert/explorer/testnet/contract/CAJYJD3HQJU726NT5E2MQHE2ZSTSAXDDZXOJO3UYZ426WRXQWXPDVVQO
+
+━━ 2. An LP underwrites, a buyer buys cover ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[19:20:18]   ✓ LP deposited 100,000 TUSDC → 100,000 shares  https://stellar.expert/explorer/testnet/tx/8e235d7fff548bcd2843778b0e11c10f5faa1e7f56b26b288a06bb00cbfc27ab
+[19:20:19]   quote: 20,000 for 7 days → premium 11.39 (APR 2.97%, utilization 6%)
+[19:20:26]   ✓ policy #1: 20,000 TUSDC covered, premium 11.39  https://stellar.expert/explorer/testnet/tx/c1c60ea123ba2c5e18beff8017c4ba6f6b197aa19e6d8b5e9804632993777329
+[19:20:31]   observe (all calm): guard sees 0/3 fresh oracles below $0.97 → pool Normal
+[19:20:31]   … waiting 58 s (cover activation delay)
+
+━━ 3. ACT 1: one feed alone crashes to $0.80 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[19:21:42]   feed A → $0.80, feed B $1.00, Reflector unchanged
+[19:22:17]   observe (one rogue feed): guard sees 1/3 fresh oracles below $0.97 (median of those $0.8000) → pool Normal
+[19:22:17]   → one oracle can't trigger a payout.
+
+━━ 4. A second policy, bought just before the crash ━━━━━━━━━━━━━━━━━━━━━━
+[19:22:32]   ✓ policy #2: 5,000 TUSDC covered, starts in 60s  https://stellar.expert/explorer/testnet/tx/b8185dff5dec93b67e295cfddebe11e6b2812e31e8676ac96419e3ea3d4007d6
+
+━━ 5. ACT 2: USDC depegs (both scripted feeds follow the path) ━━━━━━━━━━━
+[19:23:18]   observe #1 (A $0.958, B $0.962): guard sees 2/3 fresh oracles below $0.97 (median of those $0.9600) → pool Watch
+[19:24:07]   observe #2 (A $0.941, B $0.947): guard sees 2/3 fresh oracles below $0.97 (median of those $0.9440) → pool Watch
+[19:24:53]   observe #3 (A $0.932, B $0.936): guard sees 2/3 fresh oracles below $0.97 (median of those $0.9340) → pool Watch
+[19:25:36]   observe #4 (A $0.925, B $0.928): guard sees 2/3 fresh oracles below $0.97 (median of those $0.9265) → pool Triggered
+[19:25:37]   TRIGGERED: depeg began 19:23:16 UTC, settle price $0.9411
+
+━━ 6. The keeper settles every policy ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[19:25:46]   ✓ settle_many(1, 2) by the keeper  https://stellar.expert/explorer/testnet/tx/58539ae5f1f32ea9e4804da829559fd183069accfee6603108333045316075a8
+[19:25:47]   policy #1: Paid 1,177.5 TUSDC
+[19:25:47]   policy #2: Refunded 3.08 TUSDC (premium back: cover hadn't started)
+[19:25:47]   buyer received 1,180.58 TUSDC
+
+━━ 7. The LP exits ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[19:25:52]   ✓ LP requested withdrawal of all shares (value 98,833.89)  https://stellar.expert/explorer/testnet/tx/62c2b0bc61233738952dfcd7712aba70c6664053699202bb40bf48a107dcb4e3
+[19:25:53]   … waiting 61 s (LP cooldown)
+[19:27:01]   ✓ LP withdrew 98,833.89 TUSDC  https://stellar.expert/explorer/testnet/tx/7a6bdded671b7f368a18f5480c27926e291e4c443bb903eaac809d896e5d96ce
+[19:27:01]   pool now: capital 0, locked 0, phase Triggered
+
+━━ Done: every step above is a real testnet transaction ━━━━━━━━━━━━━━━━━━
+  minted 100,000 TUSDC to the LP                       https://stellar.expert/explorer/testnet/tx/be00b76fcc935a678e1ae5d2444f98b885211afb8379f16b8540c3bdc738174d
+  minted 1,000 TUSDC to the buyer                      https://stellar.expert/explorer/testnet/tx/9dfeccab5c21b2222945411eab72d4a9398b59f1724c31c5ed1561a1e9e53e9a
+  LP deposited 100,000 TUSDC → 100,000 shares          https://stellar.expert/explorer/testnet/tx/8e235d7fff548bcd2843778b0e11c10f5faa1e7f56b26b288a06bb00cbfc27ab
+  policy #1: 20,000 TUSDC covered, premium 11.39       https://stellar.expert/explorer/testnet/tx/c1c60ea123ba2c5e18beff8017c4ba6f6b197aa19e6d8b5e9804632993777329
+  observe (all calm): Normal                           https://stellar.expert/explorer/testnet/tx/8eefb87bcf1f0e16e2192f7703da7f19709cce77b2352416a539af4cc66d5a4c
+  observe (one rogue feed): Normal                     https://stellar.expert/explorer/testnet/tx/d3836b448cf5b93771d582585b97f55c790eb5276d3a4fd86f54b1329927675d
+  policy #2: 5,000 TUSDC covered, starts in 60s        https://stellar.expert/explorer/testnet/tx/b8185dff5dec93b67e295cfddebe11e6b2812e31e8676ac96419e3ea3d4007d6
+  observe #1 (A $0.958, B $0.962): Watch               https://stellar.expert/explorer/testnet/tx/afe1e9311dd3ab6c868e27542a3fc62b3d76a75bd4f581bb47e56491c4ee3ae9
+  observe #2 (A $0.941, B $0.947): Watch               https://stellar.expert/explorer/testnet/tx/47b9b34f155b6392e2d6084ee394060d6c415ce54a373f96804174c8b45a2f82
+  observe #3 (A $0.932, B $0.936): Watch               https://stellar.expert/explorer/testnet/tx/470354f8b98c9ae8191ecff8bcc2b5b4857c129e804f7a56cfe100f9769d274e
+  observe #4 (A $0.925, B $0.928): Triggered           https://stellar.expert/explorer/testnet/tx/41a43d7c6145342e02eff724bb36d5957cb4597c6f247d7026efee1ceb457562
+  settle_many(1, 2) by the keeper                      https://stellar.expert/explorer/testnet/tx/58539ae5f1f32ea9e4804da829559fd183069accfee6603108333045316075a8
+  LP requested withdrawal of all shares (value 98,833. https://stellar.expert/explorer/testnet/tx/62c2b0bc61233738952dfcd7712aba70c6664053699202bb40bf48a107dcb4e3
+  LP withdrew 98,833.89 TUSDC                          https://stellar.expert/explorer/testnet/tx/7a6bdded671b7f368a18f5480c27926e291e4c443bb903eaac809d896e5d96ce
+
+  Contracts and links saved to deployments/demo-latest.json
+  Pool: https://stellar.expert/explorer/testnet/contract/CAJYJD3HQJU726NT5E2MQHE2ZSTSAXDDZXOJO3UYZ426WRXQWXPDVVQO
+

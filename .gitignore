@@ -1,0 +1,9 @@
+target
+.soroban
+.stellar
+node_modules
+dist
+.env
+test_snapshots
+.demo
+.claude

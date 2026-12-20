@@ -1,0 +1,17 @@
+[package]
+name = "peg-oracle"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "PegShield price guard: reads several SEP-40 feeds and reports whether k of them see a depeg"
+
+[lib]
+crate-type = ["lib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+pegshield-sep40 = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

@@ -1,0 +1,20 @@
+[package]
+name = "cover-pool"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "PegShield cover pool: LPs underwrite stablecoin depeg cover, paid out automatically when the price guard confirms a depeg"
+
+[lib]
+crate-type = ["lib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+pegshield-sep40 = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+# Real price guard + scripted feeds for the end-to-end test (native only, never in the wasm).
+peg-oracle = { path = "../peg_oracle" }
+scenario-feed = { path = "../scenario_feed" }

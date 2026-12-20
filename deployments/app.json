@@ -1,0 +1,63 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "createdAt": "2026-12-20T19:45:08.514Z",
+  "admin": "GAYFUYBRGNJ2JC5ISVLPGNDHGV67JTTRM7F4VAQOPPN2IIRKCITDAUK7",
+  "wasmHashes": {
+    "scenarioFeed": "9ab70cd7544cb8ea8de5a3f49958d6ded9a54c863066bd699bf66a8487b1a59c",
+    "pegOracle": "77814b34d2a8d82b2338655a14999224894102c3425f20241569102391f116ae",
+    "coverPool": "d243d18ccc0c6ab0d35669838de19fe67d4d76b1e6be2cf7e2d10ac179ef5f62",
+    "testFaucet": "cf6e3916732fbc74e63ad98d2538e332999092975c33454659b2cf47d2a74f14"
+  },
+  "markets": [
+    {
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "pool": "CC65JCQNCY6HA3UGGIUAUSGATI3BZKR2NMIOOQI2FL6GGYVYEEVHPPS3",
+      "guard": "CDCGNW2HO72JDBGN7KM3HRNEE3IHDB3QBV35N252K36HEY6LOYGPGLMJ",
+      "collateral": "CDCNRYS3L23ANTCGSFCFHBRGPVTTXSY2W5NFRXLE4SSJKUJOUW7TP2KB",
+      "collateralCode": "TUSDC",
+      "collateralIssuer": "GC4L6MVI4TU7WMUE2H5CA7AXCZIQ6MIN3W3FBKSS6SOJCMGLWTZKM3SR",
+      "faucet": "CCST5QKKXNETR7F35BLHTH3TT3W42XGRALVAG2YA5RGI7CMD3XOMXY2U",
+      "sources": [
+        {
+          "id": "CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63",
+          "name": "Reflector (CEX/DEX)",
+          "kind": "real"
+        },
+        {
+          "id": "CDCCIY544SX625PGZNHTZ2P6IP77C2KLXZME2LSWXQJFAVYMNCCNDZNJ",
+          "name": "Scripted feed A",
+          "kind": "scripted"
+        },
+        {
+          "id": "CBXV4HGJXAT7YQUDCH7XJUW5T4AVKPADWPVWUOB7ZMRN5H5CPWGF2YND",
+          "name": "Scripted feed B",
+          "kind": "scripted"
+        }
+      ]
+    }
+  ],
+  "config": {
+    "strike": "970000",
+    "min_agree": 2,
+    "observe_interval": "60",
+    "trigger_window": "600",
+    "min_observations": 5,
+    "activation_delay": "300",
+    "min_duration": "3600",
+    "max_duration": "7776000",
+    "min_cover": "100000000",
+    "max_loss_bps": 3000,
+    "base_apr_bps": 200,
+    "kink_util_bps": 8000,
+    "kink_apr_bps": 1500,
+    "max_apr_bps": 5000,
+    "lp_cooldown": "600"
+  },
+  "seedTransactions": {
+    "deposit": "0ab62901acc53d7671ed54c358503621119b3a35b0fde87c48f7b0af281d2907",
+    "buy": "4cde8634c236e6bc050598fea1b84ce523e832f2b322d843b3cac4b315768153"
+  }
+}

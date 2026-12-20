@@ -1,0 +1,13 @@
+[package]
+name = "pegshield-sep40"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "SEP-40 price feed types and client used by PegShield contracts"
+
+[lib]
+crate-type = ["lib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }

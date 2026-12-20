@@ -1,0 +1,16 @@
+[package]
+name = "test-faucet"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Testnet faucet for PegShield's test collateral (TUSDC). Holds the token's mint right."
+
+[lib]
+crate-type = ["lib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

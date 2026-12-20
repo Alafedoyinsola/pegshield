@@ -1,0 +1,62 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "deployedAt": "2026-12-20",
+  "sdk": { "stellarCli": "30.0.1", "sorobanSdk": "30.0.0" },
+  "admin": "GD2BRYDZXUHKLF5YCSSL2TJVFUK4V6INBO2LN46B3E2XVN6XORCUSJKH",
+  "contracts": {
+    "scenarioFeedA": {
+      "id": "CA5XVJ2SUMXBFH5VJYQPXNLS4ACYCJVT4CKQLFMDQ3IA2JZ3VYITO6MR",
+      "wasmHash": "0e70529bd37958deaee09c6deab00f93e9adc8b3711af68bd3ad493fdc4ab4a4",
+      "note": "SCRIPTED feed, testnet demo only"
+    },
+    "scenarioFeedB": {
+      "id": "CDJRV4IQ6MOO55KF6FP5IZOR4VFEFKIPE6J2WZIOYCNK5BNSFPWJEKHE",
+      "wasmHash": "0e70529bd37958deaee09c6deab00f93e9adc8b3711af68bd3ad493fdc4ab4a4",
+      "note": "SCRIPTED feed, testnet demo only"
+    },
+    "pegOracleUsdc": {
+      "id": "CBCPPNK5JLU73J3M66XFVINKNCLK2L2MJW7KRNX5X6XB36OJB3H65BUV",
+      "label": "USDC",
+      "sources": [
+        { "name": "Reflector testnet CEX feed (real)", "oracle": "CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63", "asset": { "Other": "USDC" }, "maxAge": 900 },
+        { "name": "Scenario feed A", "oracle": "CA5XVJ2SUMXBFH5VJYQPXNLS4ACYCJVT4CKQLFMDQ3IA2JZ3VYITO6MR", "asset": { "Other": "USDC" }, "maxAge": 900 },
+        { "name": "Scenario feed B", "oracle": "CDJRV4IQ6MOO55KF6FP5IZOR4VFEFKIPE6J2WZIOYCNK5BNSFPWJEKHE", "asset": { "Other": "USDC" }, "maxAge": 900 }
+      ]
+    },
+    "testUsdc": {
+      "id": "CDFA47P4TL2FHVJZZTATCB5XIQEBPSUHGNK2GVTQUH57UG4WDEJE44BD",
+      "asset": "TUSDC:GD2BRYDZXUHKLF5YCSSL2TJVFUK4V6INBO2LN46B3E2XVN6XORCUSJKH",
+      "decimals": 7,
+      "note": "Test collateral issued by the demo admin (Circle's testnet faucet can't be scripted)"
+    },
+    "coverPoolUsdc": {
+      "id": "CAYCPQKW4P6PHOFTNMTBHJP3FJENNFTIVRYBCBQSOK2YP3MHVCDURYFH",
+      "wasmHash": "d243d18ccc0c6ab0d35669838de19fe67d4d76b1e6be2cf7e2d10ac179ef5f62",
+      "oracle": "CBCPPNK5JLU73J3M66XFVINKNCLK2L2MJW7KRNX5X6XB36OJB3H65BUV",
+      "collateral": "CDFA47P4TL2FHVJZZTATCB5XIQEBPSUHGNK2GVTQUH57UG4WDEJE44BD",
+      "config": "demo timings: strike $0.97, 2 of 3 oracles, observe every 60 s, 300 s window, 4 observations, 120 s activation delay, 30% max loss, 180 s LP cooldown",
+      "state": "Triggered after the 2026-12-20 live cycle (final); deploy a fresh pool for the next demo"
+    }
+  },
+  "liveCycle_2026_12_20": {
+    "lpDeposit_100000": "446f12653765302ba39126d1c510880fffe1f5ef1b010a27bbc70e67889e2e65",
+    "buyCover_20000_7days_premium_11.39": "3a264af40a5e4e5c934277962dc7a1d8bbdf390b205c65a7fcb5fdcfc7c96535",
+    "observe_normal": "75888e54b20245582799fbebcabef8b461b74fb8cafb51598c361cd2986ba0cb",
+    "observe_1_watch": "d0bd25e31e85deff17599bf71f44600b03a752e15162140d383b5b00248c05c9",
+    "observe_2_watch": "00187bc0c5b74e7ca91623eb4e6af384e120e7e32b294dd200ff9851e804900a",
+    "observe_3_watch": "4808a068590f38b567d8d882b963a3189f38d47afd340fe6c996968816503330",
+    "observe_4_triggered_settle_0.925": "a0b16c09886644de106f8c03667b81992291596322cd8e7072f791e0f1b982a1",
+    "keeperSettle_paid_1500": "b043980bb92dee48678bd56bdbbf3842977448fb47517ae6ce9cf17b7c981cb2",
+    "lpRequestWithdraw": "1e6cdd18dc207f01376a25dee266c470f2ac00b4121841324e728956210f947f",
+    "lpWithdraw_98511.39": "4287d17b8b884d8d76e0890d0faff15f1439bfb635f237434a8807c9693e6f39"
+  },
+  "sampleTransactions": {
+    "addSourceReflector": "a67570b71e2151e92b93de554d7992aa7cfce8129324d029c9007bd290777b0b",
+    "feedA_setTo_0.95": "88d5450349af026b9f18c5287ba9cbac6fe6f259c6af2e98c4beaf8c8eaa5b42",
+    "feedB_setTo_0.94": "399bf5189025b438653acb3afd0b4351917388bda4deefc9db09826e79007811",
+    "feedA_reset_1.00": "88186ad954670fb8bc84a56a504fc7a13a383a16fade5841804e2a9f15b99f6e",
+    "feedB_reset_1.00": "0c60f6a096b7019ee3c5b9449b2f520f445467be872e56dd240bbbe2f853c831"
+  }
+}

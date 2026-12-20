@@ -1,0 +1,50 @@
+[18:32:22] 0. Refresh scripted feeds to $1.00 (they went stale overnight)
+    guard: {"below":0,"depegged":false,"fresh":3,"median":"1000000","median_below":"0","timestamp":1797791561}
+[18:32:45] 1. LP deposits 100,000 TUSDC
+    result: "1000000000000"
+    tx: https://stellar.expert/explorer/testnet/tx/446f12653765302ba39126d1c510880fffe1f5ef1b010a27bbc70e67889e2e65
+[18:32:57] 2. Buyer quotes and buys 20,000 cover for 7 days
+    quote: {"apr_bps":297,"exposure":"60000000000","premium":"113917809","utilization_bps":600}
+    result: 1
+    tx: https://stellar.expert/explorer/testnet/tx/3a264af40a5e4e5c934277962dc7a1d8bbdf390b205c65a7fcb5fdcfc7c96535
+    buyer balance before/after: "100000000000" → "99886082191"
+    policy: {"covered":"200000000000","end":1798396511,"exposure":"60000000000","owner":"GCT5T6NAVR2UUU3TJYANS4OGDZMXUWCD3TIBALEW43DEZRWRBWVLLPQB","paid":"0","premium":"113917809","start":1797791711,"status":"Active"}
+[18:33:17] 3. First observe (all fine)
+    result: "Normal"
+    tx: https://stellar.expert/explorer/testnet/tx/75888e54b20245582799fbebcabef8b461b74fb8cafb51598c361cd2986ba0cb
+    waiting 130 s for the cover to activate...
+[18:35:39] 4. Crash: scripted feeds A=$0.93, B=$0.92; real Reflector unchanged
+  [18:36:06] observe #1 — guard: {"below":2,"depegged":true,"fresh":3,"median":"930000","median_below":"925000","timestamp":1797791766}
+    result: "Watch"
+    tx: https://stellar.expert/explorer/testnet/tx/d0bd25e31e85deff17599bf71f44600b03a752e15162140d383b5b00248c05c9
+    "phase":"Watch"
+  [18:37:44] observe #2 — guard: {"below":2,"depegged":true,"fresh":3,"median":"930000","median_below":"925000","timestamp":1797791866}
+    result: "Watch"
+    tx: https://stellar.expert/explorer/testnet/tx/00187bc0c5b74e7ca91623eb4e6af384e120e7e32b294dd200ff9851e804900a
+    "phase":"Watch"
+  [18:39:43] observe #3 — guard: {"below":2,"depegged":true,"fresh":3,"median":"930000","median_below":"925000","timestamp":1797791986}
+    result: "Watch"
+    tx: https://stellar.expert/explorer/testnet/tx/4808a068590f38b567d8d882b963a3189f38d47afd340fe6c996968816503330
+    "phase":"Watch"
+  [18:41:23] observe #4 — guard: {"below":2,"depegged":true,"fresh":3,"median":"930000","median_below":"925000","timestamp":1797792081}
+    result: "Triggered"
+    tx: https://stellar.expert/explorer/testnet/tx/a0b16c09886644de106f8c03667b81992291596322cd8e7072f791e0f1b982a1
+    "phase":"Triggered"
+    trigger: {"at":1797792091,"settle_price":"925000","watch_start":1797791776}
+[18:41:36] 5. Keeper settles policy 1 (payout goes to the buyer)
+    result: "Paid"
+    tx: https://stellar.expert/explorer/testnet/tx/b043980bb92dee48678bd56bdbbf3842977448fb47517ae6ce9cf17b7c981cb2
+    buyer balance: "99886082191" → "114886082191"
+    policy: {"covered":"200000000000","end":1798396511,"exposure":"60000000000","owner":"GCT5T6NAVR2UUU3TJYANS4OGDZMXUWCD3TIBALEW43DEZRWRBWVLLPQB","paid":"15000000000","premium":"113917809","start":1797791711,"status":"Paid"}
+    pool: {"capital":"985113917809","last_observe":1797792091,"locked":"0","next_policy_id":2,"phase":"Triggered","shares":"1000000000000"}
+[18:41:53] 6. LP requests full withdrawal, waits out the 180 s cooldown, withdraws
+    result: 📅 CAYCPQKW4P6PHOFTNMTBHJP3FJENNFTIVRYBCBQSOK2YP3MHVCDURYFH - Success - Event: WithdrawRequested (withdraw_requested), lp: "GA77DGQXCSJC3Y6SPYRU3D2FXRIODXKCIPRPQTUHBO2YJF3JXOGYUHCC", shares: "1000000000000", ready_at: 1797792301
+    tx: https://stellar.expert/explorer/testnet/tx/1e6cdd18dc207f01376a25dee266c470f2ac00b4121841324e728956210f947f
+    result: "985113917809"
+    tx: https://stellar.expert/explorer/testnet/tx/4287d17b8b884d8d76e0890d0faff15f1439bfb635f237434a8807c9693e6f39
+    LP balance: "9000000000000" → "9985113917809"
+    pool: {"capital":"0","last_observe":1797792091,"locked":"0","next_policy_id":2,"phase":"Triggered","shares":"0"}
+[18:45:20] 7. Reset scripted feeds to $1.00
+[18:45:38] done
+
+[exited with code 0]

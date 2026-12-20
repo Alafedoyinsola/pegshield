@@ -1,0 +1,32 @@
+{
+  "name": "pegshield",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stablecoin depeg cover on Stellar: LPs underwrite, oracles confirm, payouts are automatic.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build:contracts": "node scripts/build-contracts.mjs",
+    "test:contracts": "cargo test --lib",
+    "demo": "node scripts/demo.mjs",
+    "keeper": "node scripts/keeper.mjs",
+    "replay": "node scripts/replay.mjs",
+    "deploy:app": "node scripts/deploy-app.mjs",
+    "app": "vite --config app/vite.config.js",
+    "app:build": "vite build --config app/vite.config.js",
+    "app:preview": "vite preview --config app/vite.config.js"
+  },
+  "dependencies": {
+    "@creit.tech/stellar-wallets-kit": "^2.8.0",
+    "@stellar/stellar-sdk": "17.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  },
+  "license": "MIT"
+}
