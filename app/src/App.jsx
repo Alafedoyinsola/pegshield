@@ -170,7 +170,10 @@ export default function App() {
 
       <footer className="foot">
         Every pool number on this page is read live from Stellar testnet; the mainnet peg panel reads mainnet
-        oracles. Nothing here is investment advice.
+        oracles. Nothing here is investment advice.{" "}
+        <a href="https://github.com/Alafedoyinsola/pegshield" target="_blank" rel="noreferrer">
+          Source code
+        </a>
       </footer>
     </div>
   );

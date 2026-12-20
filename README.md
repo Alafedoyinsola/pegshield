@@ -4,6 +4,8 @@
 
 Built for [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit). Soroban contracts in Rust, a Node demo, and a React app, all running on Stellar testnet.
 
+**Live app: https://alafedoyinsola.github.io/pegshield/** (testnet). Click *Try with a demo wallet*, then *Get test USDC*: no install needed.
+
 > **Run the whole story in one command:** `npm install && npm run demo` deploys fresh contracts and plays out a depeg on testnet in about 8 minutes, printing an explorer link for every transaction. You need only Node 22.12+: no Rust, no Stellar CLI, no wallet.
 
 ---
