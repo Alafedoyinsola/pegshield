@@ -34,6 +34,9 @@ export default function Underwrite({ market, state, wallet, balance, run }) {
 
   const pending = pos && pos.requested_shares > 0n;
   const waitLeft = pending ? Number(pos.ready_at) - t : 0;
+  // A request can be used for one cooldown length after it's ready, then expires.
+  const windowLeft = pending ? Number(pos.ready_at) + Number(config.lp_cooldown) - t : 0;
+  const expired = pending && windowLeft < 0;
   const requestedValue = pending && pool.shares > 0n ? (pos.requested_shares * pool.capital) / pool.shares : 0n;
   const withdrawBlocked =
     phase === "Watch"
@@ -91,11 +94,13 @@ export default function Underwrite({ market, state, wallet, balance, run }) {
 
             <h3>Withdraw</h3>
             {pos && pos.shares === 0n && !pending && <p className="muted">Nothing to withdraw yet.</p>}
-            {pos && pos.shares > 0n && !pending && (
+            {pos && pos.shares > 0n && (!pending || expired) && (
               <>
+                {expired && <Notice tone="warn">Your last request expired because it wasn't used within its window. Request again.</Notice>}
                 <p className="muted">
-                  Withdrawing takes two steps: request, then wait {span(Number(config.lp_cooldown))}. The wait stops LPs leaving the moment a depeg
-                  starts.
+                  Withdrawing takes two steps: request, then wait {span(Number(config.lp_cooldown))}. You then have another{" "}
+                  {span(Number(config.lp_cooldown))} to withdraw before the request expires. This stops LPs keeping an exit ready and leaving the
+                  moment a depeg starts.
                 </p>
                 <button
                   onClick={async () => {
@@ -109,7 +114,7 @@ export default function Underwrite({ market, state, wallet, balance, run }) {
                 </button>
               </>
             )}
-            {pending && (
+            {pending && !expired && (
               <div className="withdraw-box">
                 <div>
                   Requested: <b>{tokens(pos.requested_shares)}</b> shares, worth about <b>{tokens(requestedValue)} TUSDC</b>.
@@ -118,7 +123,9 @@ export default function Underwrite({ market, state, wallet, balance, run }) {
                   <div className="countdown">Ready in {span(waitLeft)}</div>
                 ) : withdrawBlocked ? (
                   <Notice tone="warn">{withdrawBlocked}</Notice>
-                ) : null}
+                ) : (
+                  <div className="countdown">Withdraw within {span(windowLeft)}, or the request expires</div>
+                )}
                 <button
                   className="primary"
                   disabled={waitLeft > 0 || !!withdrawBlocked}

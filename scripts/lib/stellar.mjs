@@ -137,6 +137,23 @@ export async function deploy(kp, wasmHash, args) {
 }
 
 /**
+ * The SDK returns a contract error as an `Err` value instead of throwing, and
+ * drops its number. Throw instead, keeping "Error(Contract, #N)" from the raw
+ * simulation (callers match on it, e.g. the keeper's TooSoon check).
+ */
+function resultOf(tx) {
+  const r = tx.result;
+  if (r && typeof r.isErr === "function") {
+    if (r.isErr()) {
+      const code = /Error\(Contract, #\d+\)/.exec(String(tx.simulation?.error ?? ""))?.[0];
+      throw new Error([r.unwrapErr()?.message || "Contract error", code && `[${code}]`].filter(Boolean).join(" "));
+    }
+    return r.unwrap();
+  }
+  return r;
+}
+
+/**
  * A typed client for one of our contracts, built from the local wasm spec and
  * signing as `kp`. `call(name, args)` signs and sends; `view(name, args)` only simulates.
  */
@@ -151,13 +168,13 @@ export async function client(file, contractId, kp) {
     id: contractId,
     async view(method, args = {}) {
       const tx = await withRetry(() => c[method](args), `${method} (simulate)`);
-      return tx.result;
+      return resultOf(tx);
     },
     async call(method, args = {}) {
       return withRetry(async () => {
         const tx = await c[method](args);
         // Nothing to write (e.g. observe() on a pool that already triggered): no tx to send.
-        if (tx.isReadCall) return { result: tx.result, hash: undefined };
+        if (tx.isReadCall) return { result: resultOf(tx), hash: undefined };
         const sent = await tx.signAndSend();
         return { result: sent.result, hash: sent.sendTransactionResponse?.hash };
       }, method);

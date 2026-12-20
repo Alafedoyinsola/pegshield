@@ -39,6 +39,9 @@ async function kit() {
 export async function connectKitWallet() {
   const Kit = await kit();
   const { address } = await Kit.authModal();
+  // A new wallet account doesn't exist on testnet until it holds XLM, and every
+  // transaction needs its source account. Friendbot gives free test XLM.
+  if (!(await accountExists(address))) await fundWithFriendbot(address);
   localStorage.setItem(KIND_KEY, "kit");
   return {
     kind: "kit",

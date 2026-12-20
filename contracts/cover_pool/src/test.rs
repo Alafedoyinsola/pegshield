@@ -441,6 +441,25 @@ fn withdrawals_respect_cooldown_watch_and_locked_capital() {
 }
 
 #[test]
+fn withdraw_requests_expire_after_one_window() {
+    let t = setup();
+    t.pool.deposit(&t.lp, &(1_000 * USDC));
+    let all = t.pool.position(&t.lp).shares;
+
+    // Usable from ready_at (cooldown 180) until one more cooldown has passed.
+    t.pool.request_withdraw(&t.lp, &all);
+    t.advance(180 + 180 + 1);
+    assert_eq!(t.pool.try_withdraw(&t.lp), Err(Ok(PoolError::RequestExpired.into())));
+
+    // Asking again restarts the cooldown: no standing exit.
+    t.pool.request_withdraw(&t.lp, &all);
+    assert_eq!(t.pool.try_withdraw(&t.lp), Err(Ok(PoolError::CooldownActive.into())));
+    t.advance(180 + 180); // last second of the window still works
+    assert_eq!(t.pool.withdraw(&t.lp), 1_000 * USDC);
+    t.assert_solvent();
+}
+
+#[test]
 fn lps_earn_premiums_and_bear_payouts() {
     let t = setup();
     t.pool.deposit(&t.lp, &(1_000 * USDC));

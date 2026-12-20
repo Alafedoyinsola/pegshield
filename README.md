@@ -54,7 +54,7 @@ flowchart LR
    - cover active when the depeg began → **Paid** `covered × (1 − settle price)`, capped at 30%;
    - cover that hadn't started yet → **Refunded** (premium back);
    - otherwise → **Expired**.
-5. **LPs** deposit for pool shares. Premiums raise the share value and payouts lower it. A withdrawal is a request followed by a **cooldown**, is **frozen during a watch**, and can only take capital that isn't backing active cover.
+5. **LPs** deposit for pool shares. Premiums raise the share value and payouts lower it. A withdrawal is a request followed by a **cooldown**, must then be used within one more cooldown length or it **expires** (so no LP can keep an exit armed for the moment a depeg starts), is **frozen during a watch**, and can only take capital that isn't backing active cover.
 
 **Solvency by construction.** Each policy locks `covered × max_loss` when sold, and sales stop when `locked` would exceed capital. Config validation guarantees a premium can never exceed its exposure, so refunds are always covered. A randomized test checks `capital ≥ locked`, `token balance ≥ capital` and `locked = Σ active exposure` after every step of 720 random actions.
 
@@ -123,13 +123,15 @@ npm run replay -- rogue          # one scripted feed alone to $0.80 (the guard m
 npm run replay -- crash 3        # both scripted feeds to step 3 of the depeg path
 npm run replay -- reset          # both back to $1.00
 ```
-Add `--app` to replay against the app's feeds. **A triggered pool stays triggered**, so on the app pool, `reset --app` before its 10-minute window ends unless you mean to end it.
+Add `--app` to replay against the app's feeds, and `--market USDT` to pick a market there (default: USDC). **A triggered pool stays triggered**, so on the app pool, `reset --app` before its 10-minute window ends unless you mean to end it.
 
 ### 4. Contracts (optional: needs Rust + `wasm32v1-none` + Stellar CLI 30)
 ```bash
-npm run test:contracts           # cargo test --lib: 32 tests
+npm run test:contracts           # cargo test --lib: 33 tests
 npm run build:contracts          # stellar contract build per package → wasm/
 npm run deploy:app -- --force    # a new long-lived set for the app → deployments/app.json
+npm run deploy:app -- --add-market USDT   # add a market (same collateral and faucet)
+npm run upgrade:app              # upgrade the app's pools in place to wasm/cover_pool.wasm (admin only)
 ```
 On Windows, set `CARGO_TARGET_DIR` to a short path (e.g. `C:/pegshield-target`) to avoid MAX_PATH errors.
 
@@ -157,7 +159,14 @@ On Windows, set `CARGO_TARGET_DIR` to a short path (e.g. `C:/pegshield-target`) 
 | Keeper `settle_many(1, 2)`: **Paid 1,177.50**, **Refunded 3.08** | [`58539ae5…`](https://stellar.expert/explorer/testnet/tx/58539ae5f1f32ea9e4804da829559fd183069accfee6603108333045316075a8) |
 | LP withdraws 98,833.89 (= 100,000 + 14.47 premiums − 1,180.58) | [`7a6bdded…`](https://stellar.expert/explorer/testnet/tx/7a6bdded671b7f368a18f5480c27926e291e4c443bb903eaac809d896e5d96ce) |
 
-**Long-lived app contracts** ([`deployments/app.json`](deployments/app.json)): pool [`CC65JCQN…XZY354`](https://stellar.expert/explorer/testnet/contract/CC65JCQNCY6HA3UGGIUAUSGATI3BZKR2NMIOOQI2FL6GGYVYEEVHPPS3), guard [`CDCGNW2H…GPGLMJ`](https://stellar.expert/explorer/testnet/contract/CDCGNW2HO72JDBGN7KM3HRNEE3IHDB3QBV35N252K36HEY6LOYGPGLMJ), faucet [`CCST5QKK…XOMXY2U`](https://stellar.expert/explorer/testnet/contract/CCST5QKKXNETR7F35BLHTH3TT3W42XGRALVAG2YA5RGI7CMD3XOMXY2U).
+**Long-lived app contracts** ([`deployments/app.json`](deployments/app.json)), both paying out in TUSDC from one faucet [`CCST5QKK…XOMXY2U`](https://stellar.expert/explorer/testnet/contract/CCST5QKKXNETR7F35BLHTH3TT3W42XGRALVAG2YA5RGI7CMD3XOMXY2U):
+
+| Market | Pool | Price guard | Sources |
+|---|---|---|---|
+| USDC | [`CC65JCQN…EVHPPS3`](https://stellar.expert/explorer/testnet/contract/CC65JCQNCY6HA3UGGIUAUSGATI3BZKR2NMIOOQI2FL6GGYVYEEVHPPS3) | [`CDCGNW2H…YGPGLMJ`](https://stellar.expert/explorer/testnet/contract/CDCGNW2HO72JDBGN7KM3HRNEE3IHDB3QBV35N252K36HEY6LOYGPGLMJ) | Reflector `USDC` + 2 scripted |
+| USDT | [`CCMN4K5E…WW4XA7B`](https://stellar.expert/explorer/testnet/contract/CCMN4K5E4TL7M5ASTLYSCWS6HDYEMIVE3RHKW56ELMQ3FADPSWW4XA7B) | [`CCEZIH6L…MOBUK4O`](https://stellar.expert/explorer/testnet/contract/CCEZIH6LUERH2AYM6TZNTEFVU4BE3EL4E5CZD2QJRB3KZKDHKMOBUK4O) | Reflector `USDT` + 2 scripted |
+
+The USDC pool was upgraded in place on day 8 (withdrawal requests now expire) with its state kept: [`4e0ce5fc…`](https://stellar.expert/explorer/testnet/tx/4e0ce5fcca7377445e4b92f30be20ec26e0a4a62c25397e0696d786a99dea086). A second full demo run on that code gave the same numbers: [`docs/demo-run-2026-12-20-day8.log`](docs/demo-run-2026-12-20-day8.log).
 
 Earlier milestones (day 1 guard and day 2 pool cycle) are recorded in [`deployments/testnet.json`](deployments/testnet.json).
 
@@ -167,16 +176,16 @@ Earlier milestones (day 1 guard and day 2 pool cycle) are recorded in [`deployme
 
 ```
 contracts/
-  cover_pool/      the market: LP shares, pricing, policies, Normal/Watch/Triggered, settlement (15 tests)
+  cover_pool/      the market: LP shares, pricing, policies, Normal/Watch/Triggered, settlement (16 tests)
   peg_oracle/      the price guard: k-of-n fresh SEP-40 sources below a strike (10 tests)
   scenario_feed/   SCRIPTED SEP-40 feed for testnet demos (6 tests)
   test_faucet/     testnet faucet holding the test token's mint right (1 test)
 crates/sep40/      shared SEP-40 types/client + the guard interface the pool calls
-scripts/           demo, keeper, replay, deploy-app, build-contracts (Node + JS SDK only)
+scripts/           demo, keeper, replay, deploy-app, upgrade-app, build-contracts (Node + JS SDK only)
 app/               React 19 + Vite app
 deployments/       contract IDs and transaction hashes (JSON)
 wasm/              compiled contracts used by the scripts
-docs/              day-by-day build notes and run logs
+docs/              day-by-day build notes, run logs, and the submission kit
 ```
 
 ## Security notes and limitations
@@ -189,9 +198,9 @@ This is a hackathon build on testnet. **It is not audited and must not hold real
 - **A pool triggers once.** After a trigger, the pool is final: it pays claims and lets LPs exit, but doesn't re-arm. A new pool is deployed for the next period.
 - **LP risk is shared.** All LPs share payouts pro rata. The 30% `max_loss` cap and capacity limits bound the worst case: no LP can lose more than locked exposure allows.
 - **Keepers are needed for liveness, not for safety.** If nobody calls `observe`, no trigger happens; a stalled keeper delays payouts but can't misdirect them. Anyone can run `npm run keeper`.
-- **Scope.** One market (USDC) is deployed. USDe and PYUSD have only one mainnet oracle each (RedStone), so they'd need a second source before they meet a 2-of-n rule. No claim deadline: settled policies free capital, and unsettled expired ones are closed by the keeper.
+- **Scope.** Two markets (USDC, USDT) are deployed on testnet; both read the real Reflector testnet price for their coin. USDe and PYUSD have only one mainnet oracle each (RedStone), so they'd need a second source before they meet a 2-of-n rule. No claim deadline: settled policies free capital, and unsettled expired ones are closed by the keeper.
 - **Testnet resets.** If Stellar testnet is reset, run `npm run deploy:app -- --force` and `npm run demo` to redeploy. The app reads whatever `deployments/app.json` says.
-- **Checks done.** 32 unit tests, including a randomized solvency test and an end-to-end test that runs the real guard against three feeds. Release builds use `overflow-checks = true`, every state-changing entry point uses `require_auth`, and storage TTLs are extended on write.
+- **Checks done.** 33 unit tests, including a randomized solvency test and an end-to-end test that runs the real guard against three feeds. Release builds use `overflow-checks = true`, every state-changing entry point uses `require_auth`, and storage TTLs are extended on write.
 
 ## Related work
 

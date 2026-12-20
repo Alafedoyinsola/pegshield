@@ -15,7 +15,7 @@ npm run app:build            # builds the app into dist/
 
 ## Full verification (needs Rust)
 - Toolchain: Rust stable with target `wasm32v1-none`, Stellar CLI 30.x, soroban-sdk 30.0.0 (pinned in `Cargo.toml`).
-- `cargo test --lib` should give **32 passing tests**: cover_pool 15, peg_oracle 10, scenario_feed 6, test_faucet 1. The cover_pool suite takes about 20–50 s because of the randomized solvency test.
+- `cargo test --lib` should give **33 passing tests**: cover_pool 16, peg_oracle 10, scenario_feed 6, test_faucet 1. The cover_pool suite takes about 20–50 s because of the randomized solvency test.
 - `node scripts/build-contracts.mjs` builds each contract with `stellar contract build --package <name>` and copies the wasm into `wasm/`.
 
 ## Layout
@@ -27,7 +27,7 @@ npm run app:build            # builds the app into dist/
 | `contracts/test_faucet` | Holds the test token's SAC admin right; `drip(to)` once per cooldown. |
 | `crates/sep40` | Shared SEP-40 types and client, and the `peg` module (the guard interface the pool calls). The pool does **not** depend on the `peg_oracle` crate. |
 | `scripts/lib/stellar.mjs` | All chain helpers: accounts, upload, deploy, `client(wasm, id, signer)` with `view` (simulate) / `call` (sign + send). |
-| `scripts/demo.mjs`, `keeper.mjs`, `replay.mjs`, `deploy-app.mjs` | Entry points (see README "How to run"). |
+| `scripts/demo.mjs`, `keeper.mjs`, `replay.mjs`, `deploy-app.mjs`, `upgrade-app.mjs` | Entry points (see README "How to run"). |
 | `app/src` | React app. `stellar.js` (chain access), `wallet.js` (demo wallet + Stellar Wallets Kit), `hooks.js`, `components/*`. |
 | `deployments/*.json` | Source of truth for contract IDs. The app imports `app.json` and `demo-latest.json`; never hard-code IDs. |
 
@@ -51,8 +51,9 @@ npm run app:build            # builds the app into dist/
 ## Gotchas
 - **Windows:** set `CARGO_TARGET_DIR` to a short path (e.g. `C:/pegshield-target`), or builds fail with MAX_PATH errors.
 - **Testnet RPC `getEvents`** scans a limited ledger range per request and can return an empty page together with a cursor. Follow the cursor to the tip (see `poolEvents` in `app/src/stellar.js`).
+- The JS SDK returns a contract error from simulation as an `Err` **value** (not a throw) and drops its number. `resultOf` in `scripts/lib/stellar.mjs` and `app/src/stellar.js` turns it back into a throw carrying `Error(Contract, #N)`. Always read results through `view`/`call`/`send`, never `tx.result` directly.
 - A contract call that changes nothing (e.g. `observe()` on a triggered pool) comes back from simulation as a read, and the SDK refuses to send it. `client().call` and the app's `send` return `{ hash: null }` for this.
-- `replay -- --app` moves the **long-lived app pool's** feeds. A trigger there is permanent, so reset before its watch window ends unless that's the goal.
+- `replay -- --app [--market USDT]` moves the **long-lived app pools'** feeds. A trigger there is permanent, so reset before its watch window ends unless that's the goal.
 - Test keys live in `.demo/accounts.json` (git-ignored, testnet only). Never commit them.
 
 ## Out of scope / don't

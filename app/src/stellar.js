@@ -34,11 +34,27 @@ async function baseClient(contractId) {
   return specs.get(contractId);
 }
 
+/**
+ * The SDK returns a contract error as an `Err` value instead of throwing, and
+ * drops its number. Throw instead, keeping "Error(Contract, #N)" from the raw
+ * simulation so `explain` can map it.
+ */
+export function resultOf(tx) {
+  const r = tx.result;
+  if (r && typeof r.isErr === "function") {
+    if (r.isErr()) {
+      const code = /Error\(Contract, #\d+\)/.exec(String(tx.simulation?.error ?? ""))?.[0];
+      throw new Error([r.unwrapErr()?.message || "Contract error", code && `[${code}]`].filter(Boolean).join(" "));
+    }
+    return r.unwrap();
+  }
+  return r;
+}
+
 /** Simulate a read-only call. */
 export async function view(contractId, method, args = {}) {
   const c = await baseClient(contractId);
-  const tx = await c[method](args);
-  return tx.result;
+  return resultOf(await c[method](args));
 }
 
 /**
@@ -53,7 +69,7 @@ export async function send(contractId, method, args, wallet) {
     signTransaction: wallet.signTransaction,
   });
   const tx = await c[method](args);
-  if (tx.isReadCall) return { result: tx.result, hash: null };
+  if (tx.isReadCall) return { result: resultOf(tx), hash: null };
   const sent = await tx.signAndSend();
   return { result: sent.result, hash: sent.sendTransactionResponse?.hash };
 }
@@ -192,6 +208,7 @@ const POOL_ERRORS = {
   12: "Withdrawals are paused while a possible depeg is being watched.",
   13: "Not enough free capital: the rest backs active cover.",
   14: "You don't have that many shares.",
+  16: "Your withdrawal request expired. Request again.",
   1: "Invalid configuration.",
 };
 
@@ -202,6 +219,7 @@ const POOL_ERRORS = {
 export function explain(err, kind = "pool") {
   const msg = String(err?.message ?? err);
   const code = Number(/Error\(Contract, #(\d+)\)/.exec(msg)?.[1]);
+  if (/passphrase|wrong network|network mismatch|different network/i.test(msg) && !code) return "Your wallet is on another network. Switch it to Testnet and try again.";
   if (/rejected|declined|denied|cancel/i.test(msg)) return "You declined the request in your wallet.";
   if (kind === "faucet" && code === 1) return "You already got test USDC in the last hour.";
   if (kind === "spend" && code === 10) return "Your TUSDC balance is too low.";

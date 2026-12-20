@@ -192,6 +192,8 @@ pub enum PoolError {
     InsufficientFreeCapital = 13,
     InsufficientShares = 14,
     BatchTooLarge = 15,
+    /// The withdrawal window passed; request again.
+    RequestExpired = 16,
 }
 
 #[contracttype]
@@ -355,6 +357,8 @@ impl CoverPool {
 
     /// Start the cooldown for withdrawing `shares`. Replaces any earlier request.
     /// The shares stay in the pool, and keep sharing in premiums and payouts, until withdrawn.
+    /// The request can be used from `ready_at` for one more cooldown length, then
+    /// expires: an LP can't keep a request armed and leave the moment a depeg starts.
     pub fn request_withdraw(env: Env, lp: Address, shares: i128) {
         lp.require_auth();
         if shares <= 0 || shares > shares_of(&env, &lp) {
@@ -379,8 +383,12 @@ impl CoverPool {
             .persistent()
             .get(&DataKey::Request(lp.clone()))
             .unwrap_or_else(|| panic_with_error!(&env, PoolError::NoWithdrawRequest));
-        if env.ledger().timestamp() < request.ready_at {
+        let now = env.ledger().timestamp();
+        if now < request.ready_at {
             panic_with_error!(&env, PoolError::CooldownActive);
+        }
+        if now > request.ready_at + config(&env).lp_cooldown {
+            panic_with_error!(&env, PoolError::RequestExpired);
         }
         let mut pool = load_pool(&env);
         if pool.phase == Phase::Watch {

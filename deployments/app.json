@@ -7,7 +7,7 @@
   "wasmHashes": {
     "scenarioFeed": "9ab70cd7544cb8ea8de5a3f49958d6ded9a54c863066bd699bf66a8487b1a59c",
     "pegOracle": "77814b34d2a8d82b2338655a14999224894102c3425f20241569102391f116ae",
-    "coverPool": "d243d18ccc0c6ab0d35669838de19fe67d4d76b1e6be2cf7e2d10ac179ef5f62",
+    "coverPool": "1297fb0cc4a83fbb1145c10809ff9a7e1c6bd3086e8ece86f0331362221b7dfc",
     "testFaucet": "cf6e3916732fbc74e63ad98d2538e332999092975c33454659b2cf47d2a74f14"
   },
   "markets": [
@@ -37,6 +37,38 @@
           "kind": "scripted"
         }
       ]
+    },
+    {
+      "symbol": "USDT",
+      "name": "Tether USD",
+      "pool": "CCMN4K5E4TL7M5ASTLYSCWS6HDYEMIVE3RHKW56ELMQ3FADPSWW4XA7B",
+      "guard": "CCEZIH6LUERH2AYM6TZNTEFVU4BE3EL4E5CZD2QJRB3KZKDHKMOBUK4O",
+      "sources": [
+        {
+          "id": "CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63",
+          "name": "Reflector (CEX/DEX)",
+          "kind": "real"
+        },
+        {
+          "id": "CCKZTT6SGOZ6EPZT35XBI65NA3UMHWOYBLIFPJR6467NYGZVKDFHTBTM",
+          "name": "Scripted feed A",
+          "kind": "scripted"
+        },
+        {
+          "id": "CAUDPAKSOHRI6CYRHZEXKHTGVON2H6XK3SWK42NWX5K7QLYPCKMY5IF2",
+          "name": "Scripted feed B",
+          "kind": "scripted"
+        }
+      ],
+      "collateral": "CDCNRYS3L23ANTCGSFCFHBRGPVTTXSY2W5NFRXLE4SSJKUJOUW7TP2KB",
+      "collateralCode": "TUSDC",
+      "collateralIssuer": "GC4L6MVI4TU7WMUE2H5CA7AXCZIQ6MIN3W3FBKSS6SOJCMGLWTZKM3SR",
+      "faucet": "CCST5QKKXNETR7F35BLHTH3TT3W42XGRALVAG2YA5RGI7CMD3XOMXY2U",
+      "seedTransactions": {
+        "deposit": "1eb07084fcd2697e6270f14e50e31087d064b90eb255565d3d22a9443eb97c06",
+        "buy": "b700e500b05fe94fbee5c5f72d638e7c1fda5fff89bf97f2ea21691c16efa737"
+      },
+      "createdAt": "2026-12-20T21:34:58.460Z"
     }
   ],
   "config": {
@@ -59,5 +91,14 @@
   "seedTransactions": {
     "deposit": "0ab62901acc53d7671ed54c358503621119b3a35b0fde87c48f7b0af281d2907",
     "buy": "4cde8634c236e6bc050598fea1b84ce523e832f2b322d843b3cac4b315768153"
-  }
+  },
+  "upgrades": [
+    {
+      "market": "USDC",
+      "pool": "CC65JCQNCY6HA3UGGIUAUSGATI3BZKR2NMIOOQI2FL6GGYVYEEVHPPS3",
+      "wasmHash": "1297fb0cc4a83fbb1145c10809ff9a7e1c6bd3086e8ece86f0331362221b7dfc",
+      "tx": "4e0ce5fcca7377445e4b92f30be20ec26e0a4a62c25397e0696d786a99dea086",
+      "at": "2026-12-20T21:24:47.117Z"
+    }
+  ]
 }

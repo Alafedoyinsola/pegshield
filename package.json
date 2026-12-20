@@ -16,7 +16,8 @@
     "deploy:app": "node scripts/deploy-app.mjs",
     "app": "vite --config app/vite.config.js",
     "app:build": "vite build --config app/vite.config.js",
-    "app:preview": "vite preview --config app/vite.config.js"
+    "app:preview": "vite preview --config app/vite.config.js",
+    "upgrade:app": "node scripts/upgrade-app.mjs"
   },
   "dependencies": {
     "@creit.tech/stellar-wallets-kit": "^2.8.0",
