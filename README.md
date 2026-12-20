@@ -6,6 +6,8 @@ Built for [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hac
 
 **Live app: [alafedoyinsola.github.io/pegshield](https://alafedoyinsola.github.io/pegshield/)** (testnet). Click *Try with a demo wallet*, then *Get test USDC*: no install needed.
 
+**Demo video (1:52): [docs/pegshield-demo.mp4](docs/pegshield-demo.mp4)**. It was recorded from the live app on testnet and shows the mainnet prices, a cover purchase, the price guard, a full trigger, and the `npm run demo` log. The narration is a synthetic voice, with captions.
+
 > **Run the whole story in one command:** `npm install && npm run demo` deploys fresh contracts and plays out a depeg on testnet in about 8 minutes, printing an explorer link for every transaction. You need only Node 22.12+: no Rust, no Stellar CLI, no wallet.
 
 ---

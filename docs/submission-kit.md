@@ -105,7 +105,7 @@ The README lists the contract IDs and transaction hashes.
 - SEP-40 oracles; SEP-41 tokens via Stellar Asset Contracts.
 - Stellar Wallets Kit; the JS SDK with on-chain contract specs.
 
-**Links:** live app, repo, and the reference demo log, as listed above, plus the video once it's uploaded.
+**Links:** live app, repo, the reference demo log, and the demo video. The video is in the repo at `docs/pegshield-demo.mp4`; on GitHub it opens at https://github.com/Alafedoyinsola/pegshield/blob/main/docs/pegshield-demo.mp4. If you upload it to YouTube or Loom, use that link instead.
 
 **Honest limits:**
 - Testnet only and not audited.
