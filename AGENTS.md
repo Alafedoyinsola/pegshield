@@ -49,7 +49,7 @@ npm run app:build            # builds the app into dist/
 - Scripts use only `@stellar/stellar-sdk` (no CLI), so `npm run demo` works on a machine with only Node.
 
 ## Gotchas
-- **Windows:** set `CARGO_TARGET_DIR` to a short path (e.g. `C:/pegshield-target`), or builds fail with MAX_PATH errors.
+- **Windows:** set `CARGO_TARGET_DIR` to a short path (e.g. `C:/pegshield-target`), or builds fail with MAX_PATH errors. Keep about 3 GB free: when the disk runs low, linking the test binaries fails with a bare `linking with x86_64-w64-mingw32-gcc failed` and no reason.
 - **Testnet RPC `getEvents`** scans a limited ledger range per request and can return an empty page together with a cursor. Follow the cursor to the tip (see `poolEvents` in `app/src/stellar.js`).
 - The JS SDK returns a contract error from simulation as an `Err` **value** (not a throw) and drops its number. `resultOf` in `scripts/lib/stellar.mjs` and `app/src/stellar.js` turns it back into a throw carrying `Error(Contract, #N)`. Always read results through `view`/`call`/`send`, never `tx.result` directly.
 - A contract call that changes nothing (e.g. `observe()` on a triggered pool) comes back from simulation as a read, and the SDK refuses to send it. `client().call` and the app's `send` return `{ hash: null }` for this.

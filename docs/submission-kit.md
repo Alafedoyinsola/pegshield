@@ -3,8 +3,28 @@
 Three things for the last days before the deadline (2026-12-29 21:00 UTC+1; aim for midday):
 
 1. a real-wallet test you run yourself,
-2. a 2-minute video script,
+2. a 2-minute video script (the video is optional),
 3. draft text for the DoraHacks fields.
+
+## Requirements check (from the hackathon page, read 2026-12-20)
+
+| Requirement | Where it's met |
+|---|---|
+| Public repo with full source and a clear README (what it does, who it's for, how to run it) | [README](../README.md): "The problem", "Who it's for", "How to run" |
+| Say what is unfinished or mocked | README "What's real and what's scripted" and "Security notes and limitations" |
+| Runs on Stellar; contract IDs or tx hashes to verify | README "Deployed on testnet". On 2026-12-20, every linked tx and contract was checked against the testnet RPC. |
+| Setup steps, env vars (no secrets), one command to start the demo | README "How to run" and [AGENTS.md](../AGENTS.md). `npm run demo` needs no env vars or keys. A live link is also given. |
+| Only work done during the hackathon is scored | First commit on 2026-12-20; submissions opened 2026-12-14 |
+| Demo video | Optional; script below |
+
+Judging weights: Working product 30, Innovation 25, Market fit 25, Code quality 20. "Anything the judges can't confirm counts as not done."
+
+## Final steps on submission day (you do these; nothing here submits for you)
+
+1. Open the live app and confirm both pools load and show "Normal". If testnet was reset, run `npm run deploy:app -- --force` and `npm run demo`, then commit and push.
+2. Optional: run section 1 below and upload the video (YouTube unlisted or Loom).
+3. On DoraHacks, click **Submit Build**. Use the repo link, the live app link and the text in section 3. Add the video link if you made one.
+4. Check that the submitted BUIDL page shows the repo link before the deadline: **2026-12-29 21:00 UTC+1**.
 
 Links used below:
 
@@ -14,21 +34,21 @@ Links used below:
 
 ---
 
-## 1. Real-wallet test (Freighter, testnet)
+## 1. Real-wallet test (Varial, formerly Freighter, on testnet)
 
 The demo wallet path is tested end to end. Signing through a real wallet extension is not, because it needs your browser. It takes about 10 minutes. Use a **fresh testnet account**, never one that holds anything real.
 
 | # | Do | Expect |
 |---|---|---|
-| 1 | Install Freighter. In its settings, switch the network to **Testnet**. Create or import a throwaway account. | Freighter shows "Testnet". |
-| 2 | Open the live app and click **Connect wallet**, then pick Freighter and approve. | The wallet box shows your address and a green "Freighter" badge. A new account is funded with test XLM automatically (Friendbot), which takes a few seconds. |
-| 3 | Click **Get test USDC**. | Two Freighter prompts: first the TUSDC trustline, then the faucet `drip`. The balance shows 10,000 TUSDC. |
+| 1 | Install Varial (the wallet formerly called Freighter). In its settings, switch the network to **Testnet**. Create or import a throwaway account. | The wallet shows "Testnet". |
+| 2 | Open the live app and click **Connect wallet**, then pick Varial and approve. | The wallet box shows your address and a green badge with the wallet's name. A new account is funded with test XLM automatically (Friendbot), which takes a few seconds. |
+| 3 | Click **Get test USDC**. | Two wallet prompts: first the TUSDC trustline, then the faucet `drip`. The balance shows 10,000 TUSDC. |
 | 4 | Pick the **USDT** market. Under **Buy cover**, buy 1,000 for 7 days. | One prompt. The Activity panel shows a transaction link. **My policies** lists it with "starts in 5 min". |
 | 5 | Under **Underwrite**, deposit 500. | One prompt. "Your position" shows about 500 TUSDC. |
 | 6 | Click **Request withdrawal of all shares**. | One prompt and a 10-minute countdown. Once ready, you get a 10-minute window to withdraw; after that the request expires. |
 | 7 | In the **Oracle inspector**, click **Run a keeper step**. | One prompt, then "observe → Normal" (or "too soon" if someone ran it in the last minute). |
 | 8 | Click **Disconnect**, then reload. | The app shows the connect buttons again (a real wallet isn't reconnected silently). |
-| 9 | Switch Freighter to **Mainnet**, reconnect and try step 4. | The error reads "Your wallet is on another network. Switch it to Testnet and try again." Nothing is sent. |
+| 9 | Switch the wallet to **Mainnet**, reconnect and try step 4. | The error reads "Your wallet is on another network. Switch it to Testnet and try again." Nothing is sent. |
 
 If a step fails, note the step number, the message in the Activity panel, and any red line in the browser console (F12 → Console). Bring those back here.
 

@@ -47,3 +47,15 @@ The README's abbreviated USDC pool ID had the wrong ending (it pointed to the ri
 - Signing with a real wallet extension is still untested; that is checklist step 1–9.
 - These changes are committed locally. The live Pages site updates when they're pushed.
 - Orphaned helper accounts `appFunderUSDT0..4` (testnet, empty) remain in `.demo/accounts.json` (git-ignored). They hold only Friendbot test XLM.
+
+# Day 9: pre-submission checks (2026-12-20)
+
+- **Hackathon rules, re-read on the page:** public repo with a README (what, who, how to run, what's mocked), contract IDs or tx hashes, a "How to run" or AGENTS.md (a live link counts too). The video is optional. Only hackathon-period work is scored. The requirements table is in [submission-kit.md](submission-kit.md).
+- **Fresh clone from GitHub** (66 files):
+  - `npm ci` and `npm run app:build` OK.
+  - `cargo test --lib`: 33 pass.
+  - The keeper `--once` on the USDT pool: Normal.
+  - One link failure on the first try came from low disk space (0.8 GB free). Retried, it passed. The README and AGENTS now note the space needed.
+- **Links:** 31 URLs and 13 relative links checked. Every stellar.expert tx and contract link was confirmed on the testnet RPC, because the explorer shows any ID. The only failures were expected: DoraHacks and the RPC endpoints refuse a plain GET. The live-app URL is now a proper Markdown link.
+- **Naming:** the hackathon notes that Freighter is now **Varial**, and Wallets Kit 2.8 ships a Varial module. The README, the wallet comment and the checklist now say "Varial (formerly Freighter)".
+- **README:** adds "Environment variables: none".

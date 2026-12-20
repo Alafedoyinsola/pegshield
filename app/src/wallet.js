@@ -1,5 +1,5 @@
 // Two ways to sign:
-//  - a real wallet through Stellar Wallets Kit (Freighter, xBull, Lobstr, ...),
+//  - a real wallet through Stellar Wallets Kit (Varial, formerly Freighter; xBull; Lobstr; ...),
 //    loaded only when chosen, because it is large;
 //  - a "demo wallet": a testnet-only key kept in this browser's localStorage,
 //    so anyone can try the app without installing anything.

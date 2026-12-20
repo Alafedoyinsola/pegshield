@@ -4,7 +4,7 @@
 
 Built for [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit). Soroban contracts in Rust, a Node demo, and a React app, all running on Stellar testnet.
 
-**Live app: https://alafedoyinsola.github.io/pegshield/** (testnet). Click *Try with a demo wallet*, then *Get test USDC*: no install needed.
+**Live app: [alafedoyinsola.github.io/pegshield](https://alafedoyinsola.github.io/pegshield/)** (testnet). Click *Try with a demo wallet*, then *Get test USDC*: no install needed.
 
 > **Run the whole story in one command:** `npm install && npm run demo` deploys fresh contracts and plays out a depeg on testnet in about 8 minutes, printing an explorer link for every transaction. You need only Node 22.12+: no Rust, no Stellar CLI, no wallet.
 
@@ -63,7 +63,7 @@ flowchart LR
 - **SEP-40 oracle interface**: the guard reads [Reflector](https://reflector.network) (testnet and mainnet) and [RedStone](https://www.redstone.finance) (mainnet) through the same interface, with nothing oracle-specific.
 - **Stellar Asset Contracts**: the collateral is a classic asset used through its SAC, and the test faucet holds the SAC admin (mint) right.
 - **Stellar JS SDK 17.4**: `contract.Client` built from on-chain specs, so there's no codegen. Also used for simulation-only reads of mainnet oracles from the browser.
-- **Stellar Wallets Kit**: Freighter, xBull, Lobstr and others, plus a testnet demo wallet for judges.
+- **Stellar Wallets Kit**: Varial (formerly Freighter), xBull, Lobstr and others, plus a testnet demo wallet for judges.
 
 ---
 
@@ -88,6 +88,8 @@ The pool only knows the SEP-40 interface. Swapping the scripted feeds for real o
 
 **Requirements:** Node **22.12+**. Rust and the Stellar CLI are needed only to rebuild or test the contracts; compiled wasm is in [`wasm/`](wasm/).
 
+**Environment variables:** none. The scripts create their own testnet accounts, fund them through Friendbot, and keep the keys in the git-ignored `.demo/accounts.json`. Nothing needs a secret or an API key.
+
 ```bash
 npm install
 ```
@@ -111,7 +113,7 @@ Contract IDs and every transaction link go to `deployments/demo-latest.json`.
 ```bash
 npm run app          # http://localhost:5173
 ```
-Click **Try with a demo wallet** (a testnet key kept in your browser), then **Get test USDC**, then buy cover, underwrite, and open the **Oracle inspector**. A real wallet works too, through **Connect wallet** (Freighter etc., set to testnet). The app points at the long-lived contracts in [`deployments/app.json`](deployments/app.json), plus the latest demo run as a finished market.
+Click **Try with a demo wallet** (a testnet key kept in your browser), then **Get test USDC**, then buy cover, underwrite, and open the **Oracle inspector**. A real wallet works too, through **Connect wallet** (Varial, formerly Freighter, and others; set to testnet). The app points at the long-lived contracts in [`deployments/app.json`](deployments/app.json), plus the latest demo run as a finished market.
 
 `npm run app:build` writes a static site to `dist/` (relative paths, ready for GitHub Pages; see `.github/workflows/pages.yml`).
 
@@ -133,7 +135,7 @@ npm run deploy:app -- --force    # a new long-lived set for the app → deployme
 npm run deploy:app -- --add-market USDT   # add a market (same collateral and faucet)
 npm run upgrade:app              # upgrade the app's pools in place to wasm/cover_pool.wasm (admin only)
 ```
-On Windows, set `CARGO_TARGET_DIR` to a short path (e.g. `C:/pegshield-target`) to avoid MAX_PATH errors.
+On Windows, set `CARGO_TARGET_DIR` to a short path (e.g. `C:/pegshield-target`) to avoid MAX_PATH errors. The debug test build needs about 3 GB of free disk; with less, linking can fail with a bare `linking with x86_64-w64-mingw32-gcc failed`.
 
 ---
 
