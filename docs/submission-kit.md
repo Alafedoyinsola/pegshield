@@ -77,7 +77,7 @@ Tips:
 
 ## 3. DoraHacks submission text (paste it yourself)
 
-Each block below is one field of the BUIDL form. Everything in it is checkable in the repo or on testnet. If you run the real-wallet test (section 1) and it passes, delete the last item under "Honest limits".
+Each block below is one field of the BUIDL form. Everything in it is checkable in the repo or on testnet. The last item under "Honest limits" records the real-wallet test of 2026-12-21 (section 1).
 
 **BUIDL name**
 
@@ -158,7 +158,7 @@ PegShield is a cover market for stablecoin depegs, built from scratch on Soroban
 - The keeper is a script (or a button in the app), not a hosted service. Keepers are needed for liveness, not for safety.
 - A pool triggers once and then only pays out and lets LPs exit; a new pool covers the next period.
 - The admin can upgrade code and hand over the role, but has no function that moves funds or changes the config. A mainnet version would put upgrades behind a timelock.
-- Signing with a browser wallet extension was not tested end to end; the demo-wallet path was.
+- Tested end to end with the Albedo web wallet on testnet. The Varial extension was not detected in testing, so extension wallets are untested.
 
 ## What's next
 - Mainnet pools reading Reflector and RedStone together.
