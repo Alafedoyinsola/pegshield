@@ -65,7 +65,7 @@ flowchart LR
 - **SEP-40 oracle interface**: the guard reads [Reflector](https://reflector.network) (testnet and mainnet) and [RedStone](https://www.redstone.finance) (mainnet) through the same interface, with nothing oracle-specific.
 - **Stellar Asset Contracts**: the collateral is a classic asset used through its SAC, and the test faucet holds the SAC admin (mint) right.
 - **Stellar JS SDK 17.4**: `contract.Client` built from on-chain specs, so there's no codegen. Also used for simulation-only reads of mainnet oracles from the browser.
-- **Stellar Wallets Kit**: Varial (formerly Freighter), xBull, Lobstr and others, plus a testnet demo wallet for judges.
+- **Stellar Wallets Kit**: Albedo (tested end to end on testnet), xBull, Lobstr and the kit's other wallets, plus a testnet demo wallet for judges.
 
 ---
 
@@ -115,7 +115,7 @@ Contract IDs and every transaction link go to `deployments/demo-latest.json`.
 ```bash
 npm run app          # http://localhost:5173
 ```
-Click **Try with a demo wallet** (a testnet key kept in your browser), then **Get test USDC**, then buy cover, underwrite, and open the **Oracle inspector**. A real wallet works too, through **Connect wallet** (Varial, formerly Freighter, and others; set to testnet). The app points at the long-lived contracts in [`deployments/app.json`](deployments/app.json), plus the latest demo run as a finished market.
+Click **Try with a demo wallet** (a testnet key kept in your browser), then **Get test USDC**, then buy cover, underwrite, and open the **Oracle inspector**. A real wallet works too, through **Connect wallet**: tested end to end with Albedo on testnet. A new account clicks **Add TUSDC trustline**, then **Get test USDC** (one signature per click, so popup wallets aren't blocked). The app points at the long-lived contracts in [`deployments/app.json`](deployments/app.json), plus the latest demo run as a finished market.
 
 `npm run app:build` writes a static site to `dist/` (relative paths, ready for GitHub Pages; see `.github/workflows/pages.yml`).
 
@@ -203,6 +203,7 @@ This is a hackathon build on testnet. **It is not audited and must not hold real
 - **LP risk is shared.** All LPs share payouts pro rata. The 30% `max_loss` cap and capacity limits bound the worst case: no LP can lose more than locked exposure allows.
 - **Keepers are needed for liveness, not for safety.** If nobody calls `observe`, no trigger happens; a stalled keeper delays payouts but can't misdirect them. Anyone can run `npm run keeper`.
 - **Scope.** Two markets (USDC, USDT) are deployed on testnet; both read the real Reflector testnet price for their coin. USDe and PYUSD have only one mainnet oracle each (RedStone), so they'd need a second source before they meet a 2-of-n rule. No claim deadline: settled policies free capital, and unsettled expired ones are closed by the keeper.
+- **Wallets.** Albedo was tested end to end on testnet with a new and an existing account: connect, trustline, faucet, buy, deposit, withdrawal request and withdraw, keeper step, disconnect. The Varial extension was not detected in testing, so extension wallets are untested.
 - **Testnet resets.** If Stellar testnet is reset, run `npm run deploy:app -- --force` and `npm run demo` to redeploy. The app reads whatever `deployments/app.json` says.
 - **Checks done.** 33 unit tests, including a randomized solvency test and an end-to-end test that runs the real guard against three feeds. Release builds use `overflow-checks = true`, every call that spends or withdraws a user's funds uses `require_auth` (`observe` and `settle` are open to anyone by design: they can only advance the state machine or pay policy owners), and storage TTLs are extended on write.
 
