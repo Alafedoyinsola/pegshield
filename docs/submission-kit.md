@@ -42,7 +42,7 @@ The demo wallet path is tested end to end. Signing through a real wallet extensi
 |---|---|---|
 | 1 | Install Varial (the wallet formerly called Freighter). In its settings, switch the network to **Testnet**. Create or import a throwaway account. | The wallet shows "Testnet". |
 | 2 | Open the live app and click **Connect wallet**, then pick Varial and approve. | The wallet box shows your address and a green badge with the wallet's name. A new account is funded with test XLM automatically (Friendbot), which takes a few seconds. |
-| 3 | Click **Get test USDC**. | Two wallet prompts: first the TUSDC trustline, then the faucet `drip`. The balance shows 10,000 TUSDC. |
+| 3 | Click **Add TUSDC trustline**, then **Get test USDC**. | One wallet prompt per click (a real wallet signs each transaction from its own click, so popup wallets like Albedo aren't blocked). The balance shows 10,000 TUSDC. |
 | 4 | Pick the **USDT** market. Under **Buy cover**, buy 1,000 for 7 days. | One prompt. The Activity panel shows a transaction link. **My policies** lists it with "starts in 5 min". |
 | 5 | Under **Underwrite**, deposit 500. | One prompt. "Your position" shows about 500 TUSDC. |
 | 6 | Click **Request withdrawal of all shares**. | One prompt and a 10-minute countdown. Once ready, you get a 10-minute window to withdraw; after that the request expires. |

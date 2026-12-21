@@ -201,13 +201,19 @@ function WalletBox({ wallet, market, balance, connecting, onConnect, onDisconnec
     );
   }
 
+  // A real wallet signs each transaction in its own click. Popup wallets (Albedo) open a window per
+  // signature, and browsers block a window opened long after the click: chaining the drip after the
+  // trustline confirmed left the drip waiting on a popup that never appeared.
+  const needsTrustline = trusted === false;
+  const oneClickSetup = wallet?.kind === "demo";
   const getTokens = async () => {
-    if (trusted === false) {
+    if (needsTrustline) {
       const ok = await run(`Add ${market.collateralCode} trustline`, async () => ({
         hash: await addTrustline(wallet, market.collateralCode, market.collateralIssuer),
       }));
       if (!ok) return;
       setTrusted(true);
+      if (!oneClickSetup) return;
     }
     await run("Get 10,000 test USDC from the faucet", () => send(market.faucet, "drip", { to: wallet.address }, wallet), "faucet");
   };
@@ -224,8 +230,15 @@ function WalletBox({ wallet, market, balance, connecting, onConnect, onDisconnec
         <div className="wallet-balance">{tokens(balance ?? 0n)} TUSDC</div>
       </div>
       {market.faucet && (
-        <button onClick={getTokens} title="Mints test USDC to you. Once per hour.">
-          Get test USDC
+        <button
+          onClick={getTokens}
+          title={
+            needsTrustline && !oneClickSetup
+              ? `Step 1 of 2: lets your account hold ${market.collateralCode}. Then click Get test USDC.`
+              : "Mints test USDC to you. Once per hour."
+          }
+        >
+          {needsTrustline && !oneClickSetup ? `Add ${market.collateralCode} trustline` : "Get test USDC"}
         </button>
       )}
       <button className="link" onClick={onDisconnect}>
